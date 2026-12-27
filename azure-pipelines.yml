@@ -46,3 +46,10 @@ steps:
       git grep -nE "(AKIA|AIza|-----BEGIN PRIVATE KEY-----|password\s*=\s*['\"][^'\"]+['\"]|secret\s*=\s*['\"][^'\"]+['\"])" -- . ":(exclude)*.env.example" || true
       echo "SAST note: For full AST/dataflow SAST, configure GitHub CodeQL (Code Scanning) on the GitHub repo; Azure Pipelines runs dependency audit and baseline pattern checks here."
     displayName: 'Baseline SAST / Secret Hygiene Check'
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish LMS Artifact'
+    inputs:
+      targetPath: '$(System.DefaultWorkingDirectory)'
+      artifact: 'AccessEase-LMS-build'
+      publishLocation: 'pipeline'
