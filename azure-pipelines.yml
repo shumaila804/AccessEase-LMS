@@ -1,0 +1,33 @@
+trigger:
+  branches:
+    include:
+      - main
+      - security/react-router-upgrade
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    displayName: 'Use Node.js'
+    inputs:
+      versionSpec: '20.x'
+
+  - script: |
+      npm ci
+      npm audit --audit-level=moderate
+      npm run build
+    displayName: 'Frontend ci, audit, and build'
+
+  - script: |
+      npm ci
+      npm audit --audit-level=moderate
+      node --test
+    workingDirectory: server
+    displayName: 'Backend ci, audit, and tests'
+
+  - script: |
+      echo "Checking for common secret patterns in tracked files..."
+      git grep -nE "(AKIA|AIza|-----BEGIN PRIVATE KEY-----|password\s*=\s*['\"][^'\"]+['\"]|secret\s*=\s*['\"][^'\"]+['\"])" -- . ":(exclude)*.env.example" || true
+      echo "SAST note: For full AST/dataflow SAST, configure GitHub CodeQL (Code Scanning) on the GitHub repo; Azure Pipelines runs dependency audit and baseline pattern checks here."
+    displayName: 'Baseline SAST / Secret Hygiene Check'
