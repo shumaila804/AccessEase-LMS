@@ -1,0 +1,226 @@
+.ae-workspace.ae-role-student .student-quick-a11y {
+  margin-bottom: 0.4rem;
+  padding: 0.45rem;
+  border: 1px solid var(--sidebar-muted);
+  border-radius: 0.75rem;
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text);
+}
+
+.student-quick-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.student-quick-heading span {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.student-quick-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--sidebar-text);
+  text-align: left;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.student-quick-switch:disabled {
+  cursor: not-allowed;
+}
+
+.student-quick-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sidebar-text);
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+.ae-workspace.sidebar-collapsed:not(.ae-mobile-nav-open) .student-quick-a11y {
+  display: none;
+}
+
+html[data-theme="light"][data-theme-color="navy"] .ae-workspace.ae-role-student .ae-side-nav a.active,
+html[data-theme="dark"][data-theme-color="navy"] .ae-workspace.ae-role-student .ae-side-nav a.active {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+html[data-theme="light"] .ae-workspace.ae-role-student .student-main {
+  background: #fff;
+}
+
+.ae-role-student .ae-dashboard-welcome h1 {
+  font-family: var(--font-sans);
+}
+
+.student-course-progress {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+
+.student-course-progress progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.student-dashboard-extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.student-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.student-card h2 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.student-card p,
+.student-page > header p,
+.student-note {
+  color: var(--muted);
+}
+
+.student-week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  align-items: end;
+  min-height: 9rem;
+}
+
+.student-week-day {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+.student-week-bar-area {
+  display: flex;
+  align-items: end;
+  width: min(100%, 2.5rem);
+  height: 6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.student-week-bar {
+  width: 100%;
+  min-height: 0;
+  background: #0284c7;
+}
+
+html[data-theme="contrast"] .student-week-bar {
+  background: var(--accent);
+}
+
+.student-week-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-week-table th,
+.student-week-table td {
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.student-achievements {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-achievements a {
+  color: var(--accent);
+}
+
+.student-achievements small {
+  display: block;
+  color: var(--muted);
+}
+
+.student-page {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.student-page h1 {
+  margin: 0;
+  color: var(--text);
+}
+
+.student-certificate-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-certificate-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.student-certificate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.student-certificate-actions button {
+  min-height: 44px;
+}
+
+.student-feedback {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+@media (max-width: 700px) {
+  .student-dashboard-extras {
+    grid-template-columns: 1fr;
+  }
+}

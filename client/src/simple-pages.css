@@ -1,0 +1,853 @@
+.simple-page {
+  color: var(--text);
+}
+
+.simple-heading {
+  margin-bottom: 24px;
+}
+
+.simple-heading h1 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.simple-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.simple-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ae-workspace .simple-page .simple-filters button,
+.ae-workspace .simple-page .simple-primary,
+.ae-workspace .simple-page .simple-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.ae-workspace .simple-page .simple-filters button[aria-pressed="true"],
+.ae-workspace .simple-page .simple-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+html[data-theme="contrast"] .ae-workspace .simple-page :is(.simple-primary, .simple-filters button[aria-pressed="true"]) {
+  border-color: var(--border);
+}
+
+.simple-course-list {
+  display: grid;
+  gap: 10px;
+}
+
+.simple-course-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 220px) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.simple-course-title h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.simple-course-title a {
+  color: var(--text);
+}
+
+.simple-course-title p,
+.simple-empty {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.simple-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
+}
+
+.simple-progress {
+  flex: 1 1 0;
+  height: 6px;
+  min-width: 80px;
+  max-width: 220px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.simple-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.simple-library-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+.simple-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-bottom: 24px;
+}
+
+.simple-stats > div {
+  display: grid;
+  gap: 2px;
+}
+
+.simple-stats strong {
+  color: var(--text);
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.simple-stats span {
+  color: var(--muted);
+}
+
+.simple-admin-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.simple-admin-card {
+  padding: 20px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.simple-admin-card h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1.125rem;
+}
+
+.simple-admin-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.simple-admin-management:not([hidden]) {
+  margin-top: 24px;
+}
+
+.simple-table-wrap {
+  overflow-x: auto;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.simple-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.simple-table :is(th, td) {
+  padding: 14px 16px;
+  border-bottom: var(--auth-border-width, 1px) solid var(--border);
+}
+
+.simple-table thead th {
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.simple-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.simple-table th[scope="row"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.ae-admin-dashboard {
+  container-type: inline-size;
+}
+
+.ae-admin-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ae-admin-dashboard-header .simple-primary {
+  gap: 8px;
+}
+
+.ae-admin-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ae-admin-dashboard-stats > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 20px;
+  border-left: var(--auth-border-width, 1px) solid var(--border);
+}
+
+.ae-admin-dashboard-stats > div:first-child {
+  border-left: 0;
+}
+
+.ae-admin-dashboard-stats strong {
+  color: var(--text);
+  font-size: 1.625rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ae-admin-dashboard-stats span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.ae-admin-dashboard-section-title {
+  margin: 0 0 14px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.ae-admin-dashboard-course-row {
+  cursor: pointer;
+}
+
+.ae-admin-dashboard-table th[scope="row"] button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+@container (max-width: 720px) {
+  .ae-admin-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ae-admin-dashboard-stats > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .ae-admin-dashboard-stats > div:nth-child(n+3) {
+    border-top: var(--auth-border-width, 1px) solid var(--border);
+  }
+}
+
+.simple-table .simple-progress-wrap {
+  min-width: 180px;
+}
+
+.simple-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.simple-details {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.simple-details summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.simple-details h2 {
+  font-size: 1rem;
+}
+
+.simple-details p {
+  color: var(--muted);
+}
+
+.ae-workspace .simple-page :is(summary, .simple-table-wrap):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ae-workspace .simple-admin-management :is(button, input, select) {
+  min-height: 44px;
+}
+
+.ae-workspace .simple-admin-management :is(.ae-badge-level, .status-pill, .ae-admin-del-btn, .danger-link) {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.ae-workspace .simple-admin-management :is(.ae-admin-catalog-card, .admin-form, .ae-admin-lessons-drawer) {
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.ae-workspace .ae-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ae-workspace .ae-console-header .simple-primary {
+  gap: 8px;
+}
+
+.ae-console-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  border-bottom: var(--auth-border-width, 1px) solid var(--border);
+}
+
+.ae-workspace .ae-console-tabs button {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ae-workspace .ae-console-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ae-workspace .ae-console-courses[hidden],
+.ae-workspace [role="tabpanel"][hidden] {
+  display: none;
+}
+
+.ae-workspace .ae-console-courses:not([hidden]) {
+  margin-top: 0;
+}
+
+.ae-console-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ae-console-toolbar .ae-console-toolbar {
+  margin: 0;
+}
+
+.ae-workspace .ae-console-search,
+.ae-workspace .ae-console-select {
+  min-height: 44px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.ae-workspace .ae-console-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 260px;
+  max-width: 100%;
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.ae-workspace .ae-console-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ae-workspace .ae-console-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  box-shadow: none;
+}
+
+.ae-workspace .ae-console-search input:focus-visible {
+  outline: 0;
+}
+
+.ae-workspace .ae-console-select {
+  width: auto;
+  max-width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.ae-console-table {
+  min-width: 850px;
+}
+
+.ae-console-table :is(th, td) {
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.ae-console-table thead th {
+  color: var(--muted);
+}
+
+.ae-console-table th:last-child,
+.ae-console-table td:last-child {
+  text-align: right;
+}
+
+.ae-workspace .ae-console-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ae-workspace .ae-console-edit,
+.ae-workspace .ae-console-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ae-workspace .ae-console-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ae-workspace button.ae-console-status {
+  cursor: pointer;
+}
+
+.ae-workspace .ae-console-status.published {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+html[data-theme="contrast"] .ae-workspace .ae-console-status.published {
+  border-color: var(--border);
+}
+
+.ae-console-menu {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  min-width: 180px;
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 4px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.ae-console-menu button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ae-console-menu button:hover,
+.ae-console-menu button:focus-visible {
+  background: var(--bg);
+}
+
+.ae-console-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ae-console-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.ae-console-page-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.ae-workspace .ae-console-page-controls button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.ae-console-student-name small {
+  display: block;
+  color: var(--muted);
+}
+
+.ae-console-student-empty {
+  padding: 16px;
+  color: var(--muted);
+}
+
+.ae-console-confirm {
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+.ae-console-confirm .ae-modal-dialog {
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.ae-console-confirm :is(h3, .ae-modal-body) {
+  color: var(--text);
+}
+
+.ae-console-confirm button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.ae-console-confirm .ae-danger-btn {
+  border: var(--auth-border-width, 1px) solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.ae-workspace main.simple-main {
+  padding: 30px 32px;
+}
+
+.ae-workspace main.simple-main.calendar-main {
+  max-width: none;
+  padding: 1rem 1.25rem;
+}
+
+.ae-workspace .ae-cal-page {
+  height: auto;
+  min-height: 0;
+  gap: 8px;
+}
+
+.ae-workspace .ae-cal-page :is(button, input, select) {
+  min-height: 44px;
+}
+
+.ae-workspace .ae-cal-page button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ae-workspace .ae-cal-page .simple-heading {
+  margin-bottom: 0;
+}
+
+.ae-workspace .ae-cal-page .ae-cal-toolbar,
+.ae-workspace .ae-cal-page .ae-cal-toolbar-actions,
+.ae-workspace .ae-cal-page .ae-cal-nav-group,
+.ae-workspace .ae-cal-page .ae-cal-view-tabs {
+  flex-wrap: wrap;
+}
+
+.ae-workspace .ae-cal-page .ae-cal-toolbar-actions {
+  justify-content: flex-start;
+}
+
+.ae-workspace .ae-cal-page :is(.ae-cal-today-btn, .ae-cal-step-btn, .ae-cal-view-tab, .ae-cal-filter-toggle, .ae-cal-add-btn) {
+  min-height: 44px;
+  height: auto;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.ae-workspace .ae-cal-page :is(.ae-cal-view-tab.active, .ae-cal-add-btn) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-layout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.ae-workspace .ae-cal-page .ae-cal-layout.list-view-active {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-main-panel {
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-weekday {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-month-grid {
+  flex: none;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: minmax(76px, auto);
+  background: var(--border);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-day-cell {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.ae-workspace .ae-cal-page .ae-cal-day-cell.outside-month,
+.ae-workspace .ae-cal-page .ae-cal-day-cell.outside-month.is-selected {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-day-cell.outside-month .ae-cal-day-num-btn {
+  color: var(--muted);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-day-cell.is-today {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ae-workspace .ae-cal-page :is(.ae-cal-day-num-btn, .ae-cal-cell-add) {
+  min-width: 32px;
+  min-height: 32px;
+  height: auto;
+  background: transparent;
+  color: var(--text);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-more-btn {
+  min-height: 24px;
+  color: var(--accent);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-event-chip {
+  min-height: 24px;
+  padding: 2px 4px;
+  border: var(--auth-border-width, 1px) solid var(--border);
+  border-radius: 6px;
+  border-left: 4px solid var(--cal-dot, var(--accent));
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ae-workspace .ae-cal-page .ae-cal-mobile-empty {
+  display: none;
+  color: var(--muted);
+}
+
+.ae-workspace .ae-cal-page .ae-cal-agenda-date {
+  display: none;
+}
+
+html[data-theme="contrast"] .ae-workspace .ae-cal-page :is(.ae-cal-event-chip, .ae-cal-view-tab.active, .ae-cal-add-btn) {
+  border-color: var(--border);
+}
+
+html[data-theme="contrast"] .ae-workspace .ae-cal-page :is(.ae-cal-weekdays, .ae-cal-month-grid) {
+  gap: 2px;
+}
+
+html[data-theme="contrast"] .ae-workspace .ae-cal-page .ae-cal-month-grid {
+  padding: 2px;
+}
+
+@media (min-width: 1240px) and (min-height: 700px) {
+  .ae-workspace:not(.ae-large-text):has(.ae-cal-page.is-month-view .ae-cal-filters[hidden]) .ae-main-column {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .ae-workspace:not(.ae-large-text):has(.ae-cal-page.is-month-view .ae-cal-filters[hidden]) .ae-topbar {
+    flex-shrink: 0;
+  }
+
+  .ae-workspace:not(.ae-large-text) main.calendar-main:has(.ae-cal-page.is-month-view .ae-cal-filters[hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) :is(.ae-cal-layout, .ae-cal-main-panel, .ae-cal-month-wrap, .ae-cal-month-grid) {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) .ae-cal-month-grid {
+    grid-auto-rows: minmax(0, 1fr);
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) .ae-cal-day-cell {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) .ae-cal-day-num-btn {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) .ae-cal-event-chip {
+    min-height: 22px;
+  }
+
+  .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view:has(.ae-cal-filters[hidden]) .ae-cal-more-btn {
+    min-height: 20px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .ae-workspace .ae-cal-page .ae-cal-view-tab svg {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ae-workspace .ae-cal-page .ae-cal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ae-workspace main.simple-main {
+    padding: 28px;
+  }
+
+  .simple-course-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simple-admin-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simple-course-row .simple-primary {
+    justify-self: start;
+  }
+
+}

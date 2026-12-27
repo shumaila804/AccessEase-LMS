@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1F3A5F" />
+    <meta name="description" content="AccessEase — an inclusive university-level learning platform." />
+    <title>AccessEase | Inclusive Learning</title>
+    <script>
+      (function () {
+        try {
+          var valid = { light: true, dark: true, contrast: true };
+          var theme = localStorage.getItem('ae_theme');
+          if (!valid[theme]) {
+            var userRaw = localStorage.getItem('ae_user');
+            if (userRaw) {
+              var u = JSON.parse(userRaw);
+              var idPart = (u && (u.id || u._id || u.email)) || 'guest';
+              var prefsRaw = localStorage.getItem('ae_accessibility_prefs:' + idPart);
+              if (prefsRaw) {
+                var p = JSON.parse(prefsRaw);
+                if (p && valid[p.theme]) theme = p.theme;
+              }
+            }
+          }
+          if (!valid[theme]) {
+            theme =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+          var rawScale = Number(localStorage.getItem('ae_font_scale'));
+          if (!(rawScale >= 100 && rawScale <= 200)) {
+            var scaleUserRaw = localStorage.getItem('ae_user');
+            var scaleId = 'guest';
+            if (scaleUserRaw) {
+              var su = JSON.parse(scaleUserRaw);
+              scaleId = (su && (su.id || su._id || su.email)) || 'guest';
+            }
+            var scalePrefsRaw = localStorage.getItem('ae_accessibility_prefs:' + scaleId);
+            if (scalePrefsRaw) {
+              var sp = JSON.parse(scalePrefsRaw);
+              if (sp && Number(sp.fontScale) >= 100 && Number(sp.fontScale) <= 200) {
+                rawScale = Number(sp.fontScale);
+              }
+            }
+          }
+          var fontScale = rawScale >= 100 && rawScale <= 200 ? rawScale : 100;
+          document.documentElement.style.setProperty('--font-scale', fontScale + '%');
+          var currentUser = JSON.parse(localStorage.getItem('ae_user') || 'null');
+          var currentId = (currentUser && (currentUser.id || currentUser._id || currentUser.email)) || 'guest';
+          var savedPrefs = JSON.parse(localStorage.getItem('ae_accessibility_prefs:' + currentId) || '{}');
+          if (Number.isFinite(Number(savedPrefs.lineSpacing))) {
+            document.documentElement.style.setProperty('--line-spacing', Number(savedPrefs.lineSpacing));
+          }
+          if (Number.isFinite(Number(savedPrefs.letterSpacing))) {
+            document.documentElement.style.setProperty('--letter-spacing', Number(savedPrefs.letterSpacing) + 'px');
+          }
+          if (Number.isFinite(Number(savedPrefs.wordSpacing))) {
+            document.documentElement.style.setProperty('--word-spacing', Number(savedPrefs.wordSpacing) + 'px');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.style.setProperty('--font-scale', '100%');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

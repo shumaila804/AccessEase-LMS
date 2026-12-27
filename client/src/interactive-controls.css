@@ -1,0 +1,660 @@
+/* Shared controls retain the active display-mode and color-theme tokens. */
+.theme-color-trigger {
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.1);
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.theme-color-trigger:hover {
+  background: var(--bg);
+  border-color: var(--muted);
+  box-shadow: 0 3px 8px rgb(15 23 42 / 0.14);
+}
+
+.theme-color-menu,
+.ae-workspace .ae-top-popover {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 0.2);
+}
+
+.theme-color-option,
+.ae-workspace .ae-menu-item {
+  min-height: 44px;
+  border-radius: 8px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.theme-color-option:hover,
+.ae-workspace .ae-menu-item:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.display-mode-toggle,
+.login-layout .display-mode-toggle {
+  gap: 0;
+  border-radius: 999px;
+}
+
+.display-mode-btn,
+.login-layout .display-mode-btn {
+  position: relative;
+  min-height: 38px;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ae-workspace .ae-top-display-toggle .display-mode-btn {
+  min-height: 44px;
+}
+
+.display-mode-btn + .display-mode-btn::before {
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 0;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+
+.display-mode-btn:hover:not(.active) {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.display-mode-btn.active {
+  box-shadow: 0 2px 5px rgb(15 23 42 / 0.22);
+}
+
+html[data-theme="light"] .display-mode-btn.active,
+html[data-theme="dark"] .display-mode-btn.active {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+html[data-theme="dark"] .display-mode-btn.active {
+  box-shadow: inset 0 0 0 1px #94a3b8, 0 2px 5px rgb(0 0 0 / 0.3);
+}
+
+.ae-workspace .ae-text-size-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ae-workspace .ae-text-size-btn:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--muted);
+}
+
+.ae-workspace .ae-notif-btn {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.ae-workspace .ae-notif-btn:hover {
+  border-color: var(--muted);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.ae-workspace .ae-notif-dot {
+  top: 8px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  background: #b91c1c;
+}
+
+.ae-workspace .ae-top-avatar-btn {
+  min-height: 44px;
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+}
+
+.ae-workspace .ae-top-avatar-btn:hover {
+  border-color: var(--muted);
+  background: var(--bg);
+}
+
+.ae-workspace .ae-top-avatar {
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+
+html:is([data-theme="light"], [data-theme="dark"]) .ae-workspace .ae-side-nav a {
+  min-height: 2.65rem;
+  padding-inline: 0.75rem;
+  border-radius: 8px;
+}
+
+html:is([data-theme="light"], [data-theme="dark"]) .ae-workspace .ae-side-nav a:not(.active):hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+html:is([data-theme="light"], [data-theme="dark"])[data-theme-color] .ae-workspace .ae-side-nav a.active {
+  background: var(--theme-primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+.ae-workspace .ae-sidebar-bottom .ae-sidebar-signout-btn {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+html:is([data-theme="light"], [data-theme="dark"]) .ae-workspace .ae-sidebar-bottom .ae-sidebar-signout-btn {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+html:is([data-theme="light"], [data-theme="dark"]) .ae-workspace .ae-sidebar-bottom .ae-sidebar-signout-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ae-workspace .admin-analytics-page .admin-panel-heading {
+  flex-wrap: wrap;
+}
+
+.ae-workspace .admin-analytics-page .admin-manage-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ae-workspace .admin-analytics-page .admin-manage-action:hover {
+  border-color: var(--muted);
+  background: var(--bg);
+}
+
+.ae-workspace .admin-analytics-page .admin-edit-action,
+.ae-workspace .ae-console-edit {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.ae-workspace .admin-analytics-page .admin-edit-action:hover,
+.ae-workspace .ae-console-edit:hover {
+  background: var(--bg);
+}
+
+html[data-theme="light"] .ae-workspace :is(.admin-edit-action, .ae-console-edit, .admin-chart-report-link, .ae-view-all-link),
+html[data-theme="light"] .ae-classic-admin .admin-panel-heading a:not(.admin-manage-action) {
+  color: #1d4ed8;
+}
+
+html[data-theme="light"] .ae-workspace .admin-analytics-page .admin-manage-action {
+  color: #0f172a;
+}
+
+.ae-workspace :is(.admin-chart-report-link, .ae-view-all-link, .admin-panel-heading a:not(.admin-manage-action)) {
+  text-underline-offset: 0.18em;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.ae-workspace :is(.admin-chart-report-link, .ae-view-all-link, .admin-panel-heading a:not(.admin-manage-action)):hover {
+  text-decoration: underline;
+}
+
+.ae-workspace :is(.simple-primary, .simple-secondary, .primary-btn, .outline-btn, .ae-ui-button) {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ae-workspace :is(.ae-inline-pill, .simple-filters button, .a11y-switch-row, .student-quick-switch) {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ae-workspace :is(.ae-inline-pill:not(.active), .simple-filters button[aria-pressed="false"], .a11y-switch-row):hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.ae-workspace .student-quick-switch {
+  padding-inline: 0.4rem;
+  border-radius: 6px;
+}
+
+.ae-workspace .student-quick-switch:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ae-workspace :is(.simple-secondary, .outline-btn, .ae-ui-button-secondary):hover:not(:disabled) {
+  border-color: var(--muted);
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 2px;
+}
+
+html[data-theme="light"] .ae-workspace .ae-sidebar :is(a, button):focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-color-trigger,
+  .theme-color-option,
+  .display-mode-btn,
+  .ae-workspace :is(button, .ae-menu-item, .admin-chart-report-link, .ae-view-all-link) {
+    transition: none;
+  }
+}
+
+:root {
+  --control-height: 36px;
+  --control-radius: 8px;
+  --control-gap: 8px;
+  --control-padding-x: 14px;
+  --control-font-size: 1rem;
+  --control-border: #cbd5e1;
+  --control-surface: #fff;
+  --control-text: #0f172a;
+  --control-active: var(--theme-primary);
+  --control-active-text: #fff;
+  --control-focus: var(--theme-primary);
+}
+
+html[data-theme="dark"] {
+  --control-border: var(--border);
+  --control-surface: var(--surface);
+  --control-text: var(--text);
+  --control-active: var(--theme-primary);
+  --control-focus: var(--theme-focus-dark);
+}
+
+html[data-theme="contrast"] {
+  --control-border: var(--border);
+  --control-surface: var(--surface);
+  --control-text: var(--text);
+  --control-active: var(--accent);
+  --control-active-text: var(--accent-text);
+  --control-focus: var(--focus-ring);
+}
+
+.app-shell :is(button, select, a.ae-ui-button) {
+  box-shadow: none;
+  background-image: none;
+}
+
+.app-shell :is(.theme-color-menu, .ae-top-popover, .ae-console-menu) {
+  box-shadow: none;
+}
+
+html .app-shell :is(.ae-workspace, .login-layout) :is(
+  .simple-primary, .simple-secondary, .primary-btn, .outline-btn, .ae-ui-button,
+  .ae-danger-btn, .auth-submit-btn, .admin-manage-action, .admin-edit-action,
+  .ae-console-edit, .ae-hero-cta, .a11y-options button, .a11y-footer button,
+  .a11y-read-button, .a11y-pause-button, .ae-cal-view-tab, .ae-cal-category-chip,
+  .ae-inline-pill, .ae-console-tabs button, .simple-filters button,
+  .ae-quiz-tab-btn, .display-mode-btn, .theme-color-trigger, select
+) {
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  height: auto;
+  padding: 0 var(--control-padding-x);
+  border-radius: var(--control-radius);
+  font-family: var(--font-sans);
+  font-size: var(--control-font-size);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+html .app-shell :is(.ae-workspace, .login-layout) select {
+  padding-right: 30px;
+  border: 1px solid var(--control-border);
+  background-color: var(--control-surface);
+  color: var(--control-text);
+}
+
+html .app-shell :is(.ae-workspace, .login-layout) :is(
+  .a11y-options button, .ae-cal-view-tab, .ae-cal-category-chip, .ae-inline-pill,
+  .ae-console-tabs button, .simple-filters button, .ae-quiz-tab-btn, .display-mode-btn
+) {
+  border: 1px solid var(--control-border);
+  background: var(--control-surface);
+  color: var(--control-text);
+}
+
+html .app-shell :is(.ae-workspace, .login-layout) :is(
+  .a11y-options button[aria-checked="true"], .ae-cal-view-tab[aria-selected="true"],
+  .ae-cal-category-chip[aria-pressed="true"], .ae-inline-pill[aria-selected="true"],
+  .ae-console-tabs button[aria-selected="true"], .simple-filters button[aria-pressed="true"],
+  .ae-quiz-tab-btn.active, .display-mode-btn[aria-pressed="true"]
+) {
+  border-color: var(--control-active);
+  background: var(--control-active);
+  color: var(--control-active-text);
+}
+
+html .app-shell :is(.ae-workspace, .login-layout) :is(
+  .simple-primary, .primary-btn, .ae-ui-button-primary, .auth-submit-btn,
+  .a11y-read-button, .ae-hero-cta
+) {
+  border-color: var(--control-active);
+  background-color: var(--control-active);
+  color: var(--control-active-text);
+}
+
+html .app-shell :is(.a11y-options, .ae-cal-view-tabs, .ae-cal-category-filters,
+  .ae-inline-pills, .ae-console-tabs, .simple-filters, .display-mode-toggle) {
+  gap: var(--control-gap);
+}
+
+html .app-shell :is(.ae-cal-view-tabs, .display-mode-toggle) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.display-mode-btn + .display-mode-btn::before {
+  display: none;
+}
+
+html .app-shell .ae-workspace :is(.ae-text-size-btn, .ae-notif-btn, .ae-cal-step-btn) {
+  box-sizing: border-box;
+  width: var(--control-height);
+  min-width: var(--control-height);
+  height: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--control-surface);
+  color: var(--control-text);
+  font-family: var(--font-sans);
+  font-size: var(--control-font-size);
+  font-weight: 600;
+}
+
+html .app-shell .ae-workspace .ae-top-avatar-btn {
+  min-height: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--control-radius);
+  font-family: var(--font-sans);
+  font-size: var(--control-font-size);
+  font-weight: 600;
+}
+
+html .app-shell .ae-workspace .ae-top-actions,
+html .app-shell .ae-workspace .ae-text-size-group {
+  align-items: center;
+  gap: var(--control-gap);
+}
+
+html .app-shell .ae-workspace :is(.a11y-switch-row, .student-quick-switch) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  font-family: var(--font-sans);
+  font-size: var(--control-font-size);
+  font-weight: 600;
+}
+
+.ae-control-switch {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  border: 1px solid var(--control-text);
+  border-radius: 999px;
+  background: var(--control-surface);
+}
+
+.ae-control-switch > span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--control-text);
+}
+
+[role="switch"][aria-checked="true"] .ae-control-switch {
+  justify-content: flex-end;
+  border-color: var(--control-active);
+  background: var(--control-active);
+}
+
+[role="switch"][aria-checked="true"] .ae-control-switch > span {
+  background: var(--control-active-text);
+}
+
+html:not([data-theme="contrast"]) .ae-sidebar [role="switch"][aria-checked="true"] .ae-control-switch {
+  border-color: var(--control-active);
+  background: var(--control-active);
+}
+
+html .app-shell :is(.ae-workspace, .login-layout) :is(button, select, a, summary):focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 2px;
+}
+
+html .app-shell .ae-sidebar :is(button, a):focus-visible {
+  outline-color: var(--sidebar-focus);
+}
+
+@media (min-width: 1200px) {
+  html .app-shell .ae-workspace:not(.ae-large-text) :is(.ae-topbar, .ae-top-actions) {
+    flex-wrap: nowrap;
+  }
+
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-topbar-left {
+    flex: 0 1 auto;
+  }
+
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-top-search {
+    flex: 1 1 8rem;
+  }
+}
+
+@media (max-width: 900px) {
+  html .app-shell :is(.ae-workspace, .login-layout) :is(
+    .simple-primary, .simple-secondary, .primary-btn, .outline-btn, .ae-ui-button,
+    .a11y-options button, .ae-cal-view-tab, .ae-cal-category-chip, .theme-color-trigger
+  ) {
+    white-space: normal;
+  }
+}
+
+html .app-shell .ae-workspace.ae-large-text :is(
+  .simple-primary, .simple-secondary, .primary-btn, .outline-btn, .ae-ui-button,
+  .a11y-options button, .ae-cal-view-tab, .ae-cal-category-chip, .display-mode-btn,
+  .theme-color-trigger
+) {
+  height: auto;
+  white-space: normal;
+}
+
+html .app-shell .ae-workspace .ae-quiz-admin-tabs .ae-quiz-tab-btn {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  white-space: normal;
+}
+
+html .app-shell .ae-workspace .ae-quiz-admin-tabs .ae-quiz-tab-btn.active {
+  border-bottom-color: var(--text-primary);
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+html:is([data-theme="light"], [data-theme="dark"])[data-theme-color] .app-shell .ae-workspace .ae-sidebar {
+  --sidebar-focus: var(--navy-sidebar-focus);
+}
+
+html:is([data-theme="light"], [data-theme="dark"])[data-theme-color] .app-shell .ae-workspace .ae-side-nav a {
+  min-height: 36px;
+  border-radius: 8px;
+}
+
+html:is([data-theme="light"], [data-theme="dark"])[data-theme-color] .app-shell .ae-workspace .ae-side-nav a:not(.active):hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text-bright);
+}
+
+html:is([data-theme="light"], [data-theme="dark"])[data-theme-color] .app-shell .ae-workspace .ae-side-nav a.active {
+  background: var(--sidebar-link-active-bg);
+  color: var(--sidebar-link-active-text);
+  box-shadow: none;
+}
+
+html[data-theme="contrast"] .app-shell .ae-workspace .ae-side-nav a.active {
+  border: 0;
+  box-shadow: none;
+}
+
+html .app-shell .ae-quizzes-main :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+html .app-shell .ae-workspace .ae-sidebar :is(button, a):focus-visible {
+  outline: 3px solid var(--sidebar-focus);
+  outline-offset: 2px;
+}
+
+html .app-shell .ae-workspace:not(.ae-large-text) .ae-side-nav a {
+  min-height: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+html .app-shell .ae-workspace.ae-large-text .ae-side-nav a {
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: 1rem;
+}
+
+html .app-shell .ae-workspace:not(.ae-large-text) .ae-top-display-toggle .display-mode-btn {
+  height: 36px;
+  font-size: 13px;
+}
+
+html .app-shell .ae-workspace .ae-cal-toolbar :is(
+  .ae-cal-today-btn, .ae-cal-step-btn, .ae-cal-view-tab,
+  .ae-cal-category-chip, .ae-cal-filter-toggle, .ae-cal-add-btn
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+html .app-shell .ae-workspace .ae-cal-toolbar .ae-cal-step-btn {
+  width: 36px;
+  min-width: 36px;
+}
+
+html .app-shell .ae-workspace.ae-large-text .ae-cal-toolbar :is(
+  .ae-cal-today-btn, .ae-cal-step-btn, .ae-cal-view-tab,
+  .ae-cal-category-chip, .ae-cal-filter-toggle, .ae-cal-add-btn
+) {
+  height: auto;
+  min-height: 36px;
+  font-size: 1rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+html .app-shell .ae-workspace .ae-cal-toolbar .ae-cal-add-btn {
+  border-color: var(--control-active);
+  background: var(--control-active);
+  color: var(--control-active-text);
+}
+
+html:is([data-theme="light"], [data-theme="dark"]) .app-shell .ae-workspace .ae-cal-toolbar .ae-cal-add-btn:hover {
+  border-color: var(--theme-hover);
+  background: var(--theme-hover);
+}
+
+html[data-theme="light"][data-theme-color="navy"] .app-shell .ae-workspace .ae-cal-toolbar :is(
+  .ae-cal-today-btn, .ae-cal-step-btn, .ae-cal-view-tab:not(.active),
+  .ae-cal-category-chip[aria-pressed="false"], .ae-cal-filter-toggle:not(.active)
+) {
+  border: 1px solid var(--control-border);
+  background: var(--control-surface);
+  color: var(--theme-primary);
+}
+
+html[data-theme="light"][data-theme-color="navy"] .app-shell .ae-workspace .ae-cal-toolbar :is(
+  .ae-cal-today-btn, .ae-cal-step-btn, .ae-cal-view-tab:not(.active),
+  .ae-cal-category-chip[aria-pressed="false"], .ae-cal-filter-toggle:not(.active)
+):hover {
+  border-color: var(--theme-primary);
+  background: var(--bg);
+}
+
+@media (min-width: 1240px) {
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-toolbar,
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-toolbar-actions,
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-nav-group,
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-view-tabs,
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-category-filters {
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-period-title {
+    white-space: nowrap;
+  }
+
+  html .app-shell .ae-workspace:not(.ae-large-text) .ae-cal-page.is-month-view .ae-cal-filter-toggle svg {
+    display: none;
+  }
+}
+

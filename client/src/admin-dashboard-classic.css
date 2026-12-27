@@ -1,0 +1,447 @@
+.ae-classic-admin {
+  --classic-soft: var(--primary-soft);
+  --dashboard-chart-primary: var(--chart-primary);
+  --dashboard-chart-secondary: var(--chart-secondary);
+}
+
+.ae-classic-admin main.ae-page-content {
+  padding: 1.2rem 1.35rem 2.5rem;
+  font-size: 1rem;
+}
+
+.ae-classic-admin .ae-admin-dashboard {
+  gap: 1rem;
+}
+
+.ae-classic-admin .ae-admin-dashboard-header {
+  margin: 0 0 0.1rem;
+  gap: 0.6rem;
+}
+
+.ae-classic-admin .ae-admin-dashboard-header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.ae-classic-admin .ae-admin-dashboard-header p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ae-classic-admin .admin-dashboard-header-actions {
+  gap: 0.5rem;
+}
+
+.ae-classic-admin .ae-admin-dashboard :is(.simple-primary, .simple-secondary) {
+  min-height: 2.2rem;
+  padding: 0.38rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.ae-classic-admin .admin-kpi-grid {
+  gap: 0.85rem;
+}
+
+.ae-classic-admin .admin-kpi-card,
+.ae-classic-admin .admin-panel {
+  padding: 1rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+}
+
+.ae-classic-admin .admin-kpi-card {
+  min-height: 6rem;
+  gap: 0.1rem 0.75rem;
+}
+
+.ae-classic-admin .admin-kpi-icon {
+  width: 2.615rem;
+  height: 2.615rem;
+  border: 0;
+  background: var(--classic-soft, var(--bg));
+}
+
+.ae-classic-admin .admin-kpi-card p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ae-classic-admin .admin-kpi-card strong {
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+
+.ae-classic-admin .admin-kpi-trend {
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.ae-classic-admin .admin-dashboard-columns {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+}
+
+.ae-classic-admin :is(.admin-dashboard-left, .admin-dashboard-right) {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+}
+
+.ae-classic-admin .admin-panel-heading {
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.ae-classic-admin .admin-panel-heading h2 {
+  font-size: 1.05rem;
+}
+
+.ae-classic-admin .admin-panel-heading a {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ae-classic-admin .admin-chart-wrap {
+  height: 15rem;
+}
+
+.ae-classic-admin .admin-chart-wrap .recharts-legend-wrapper {
+  font-size: 0.85rem;
+}
+
+.ae-classic-admin .admin-chart-data {
+  margin: 0;
+}
+
+.ae-classic-admin .admin-chart-data summary {
+  min-height: 0;
+  padding: 0.2rem 0;
+  font-size: 0.72rem;
+}
+
+.ae-classic-admin .admin-dashboard-course-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+.ae-classic-admin .admin-dashboard-course-table {
+  min-width: 38rem;
+  font-size: 0.92rem;
+}
+
+.ae-classic-admin .admin-dashboard-course-table th:first-child {
+  min-width: 13rem;
+}
+
+.ae-classic-admin .admin-dashboard-course-table :is(th, td) {
+  padding: 0.35rem 0.4rem;
+}
+
+.ae-classic-admin .admin-dashboard-course-table thead th {
+  background: var(--surface);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.ae-classic-admin .admin-dashboard-course-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.ae-classic-admin .admin-course-details {
+  margin-top: 0.12rem;
+  font-size: 0.82rem;
+}
+
+.ae-classic-admin .admin-progress-cell {
+  min-width: 7rem;
+  gap: 0.35rem;
+}
+
+.ae-classic-admin .admin-progress-cell progress {
+  width: 5.5rem;
+  height: 0.45rem;
+}
+
+.ae-classic-admin .admin-progress-cell span,
+.ae-classic-admin .admin-status-chip,
+.ae-classic-admin .admin-text-action {
+  font-size: 0.85rem;
+}
+
+.ae-classic-admin .admin-text-action {
+  min-width: 0;
+  min-height: 2.2rem;
+  text-decoration: underline;
+}
+
+.ae-classic-admin .admin-status-chip {
+  padding: 0.08rem 0.4rem;
+}
+
+.ae-classic-admin .admin-attention-count {
+  color: var(--error);
+  font-size: 0.7rem;
+}
+
+.ae-classic-admin :is(.admin-attention-list, .admin-activity-list) {
+  gap: 0;
+}
+
+.ae-classic-admin :is(.admin-attention-list, .admin-activity-list) li {
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.ae-classic-admin :is(.admin-attention-list, .admin-activity-list) li:last-child {
+  border-bottom: 0;
+}
+
+.admin-person-avatar {
+  display: grid;
+  flex: 0 0 1.9rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--classic-soft, var(--bg));
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.ae-classic-admin :is(.admin-attention-list li > div, .admin-activity-list li > div) {
+  gap: 0;
+  line-height: 1.2;
+}
+
+.ae-classic-admin .admin-activity-action {
+  gap: 0 0.25rem;
+}
+
+.ae-classic-admin .admin-activity-action strong,
+.ae-classic-admin .admin-activity-action > span {
+  font-size: 0.92rem;
+}
+
+.ae-classic-admin .admin-activity-completion {
+  flex: 0 1 auto;
+}
+
+.ae-classic-admin :is(.admin-attention-list li > div span, .admin-activity-list small) {
+  font-size: 0.82rem;
+}
+
+.ae-classic-admin .admin-accessibility-list {
+  gap: 0.35rem;
+}
+
+.ae-classic-admin .admin-accessibility-list li {
+  grid-template-columns: minmax(0, 1fr) minmax(3rem, 6rem) auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.9rem;
+}
+
+.ae-classic-admin .admin-accessibility-list li > span {
+  font-weight: 400;
+}
+
+.ae-classic-admin .admin-accessibility-list li > strong {
+  font-size: 0.9rem;
+}
+
+.ae-classic-admin .admin-accessibility-list progress {
+  width: 100%;
+  height: 0.4rem;
+  accent-color: var(--accent);
+}
+
+.ae-classic-admin :is(button, a, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring, var(--accent));
+  outline-offset: 3px;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-students {
+  background: linear-gradient(120deg, #fff, #ecfdf5);
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-courses {
+  background: linear-gradient(120deg, #fff, #eef2ff);
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-enrollments {
+  background: linear-gradient(120deg, #fff, #fff7ed);
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-students .admin-kpi-icon {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-courses .admin-kpi-icon {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-enrollments .admin-kpi-icon {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-trend.is-positive {
+  color: #047857;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-kpi-trend.is-negative {
+  color: #9a3412;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-status-chip.is-published {
+  background: #d1fae5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-status-chip.is-draft {
+  background: #ffedd5;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-attention-list li > div span {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-activity-list li:nth-child(3n + 2) .admin-person-avatar {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+html[data-theme="light"] .ae-classic-admin .admin-activity-list li:nth-child(3n) .admin-person-avatar {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.ae-classic-admin .admin-kpi-icon {
+  grid-row: 1 / 5;
+}
+
+.ae-classic-admin .admin-kpi-card :is(p, strong, .admin-kpi-trend, .admin-kpi-progress) {
+  grid-column: 2;
+}
+
+.ae-classic-admin .admin-kpi-progress {
+  width: 100%;
+  height: 0.45rem;
+  accent-color: var(--accent);
+}
+
+.ae-classic-admin .admin-chart-report-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ae-classic-admin .admin-chart-tooltip {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0.4rem 1rem rgb(15 23 42 / 0.15);
+}
+
+.ae-classic-admin .admin-chart-tooltip ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ae-classic-admin .admin-chart-tooltip-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+}
+
+.ae-classic-admin .admin-text-action {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.ae-classic-admin .admin-course-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 68px;
+  gap: 6px;
+}
+
+html .app-shell .ae-classic-admin .admin-course-actions .admin-text-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ae-classic-admin .admin-progress-cell span {
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+@media (max-width: 1100px) {
+  .ae-classic-admin .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ae-classic-admin .admin-dashboard-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .ae-classic-admin .admin-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
