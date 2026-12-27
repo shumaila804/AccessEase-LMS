@@ -32,7 +32,23 @@ app.use(cors({
 }))
 app.use(express.json({ limit: '1mb' }))
 const PORT = process.env.PORT || 5000
-const SECRET = process.env.JWT_SECRET || 'development-only-change-this-secret'
+
+const isProduction = process.env.NODE_ENV === 'production'
+const configuredSecret = process.env.JWT_SECRET
+
+if (
+  isProduction &&
+  (
+    !configuredSecret ||
+    configuredSecret.length < 32 ||
+    configuredSecret === 'replace-this-with-a-long-random-secret-before-real-deployment'
+  )
+) {
+  throw new Error('A strong JWT_SECRET of at least 32 characters is required in production')
+}
+
+const SECRET = configuredSecret || 'development-only-change-this-secret'
+
 const realStudentsOnly = process.env.SEED_DEMO_DASHBOARD === '1' ? '' : ' AND u.is_demo=0'
 
 let db
