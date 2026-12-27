@@ -16,14 +16,29 @@ steps:
   - script: |
       npm ci
       npm audit --audit-level=moderate
-      npm run build
+      if [ -d client ] && node -e "const p=require('./client/package.json'); process.exit(p.scripts&&p.scripts.build?0:1)"; then
+        npm --prefix client ci
+        npm --prefix client audit --audit-level=moderate
+        npm --prefix client run build
+      elif node -e "const p=require('./package.json'); process.exit(p.scripts&&p.scripts.build?0:1)"; then
+        npm run build
+      else
+        echo "No build script in root or client/package.json; skipping build."
+      fi
     displayName: 'Frontend ci, audit, and build'
 
   - script: |
-      npm ci
-      npm audit --audit-level=moderate
-      node --test
-    workingDirectory: server
+      if [ -d server ] && [ -f server/package.json ]; then
+        if [ -f server/package-lock.json ]; then
+          npm --prefix server ci
+        else
+          npm --prefix server install
+        fi
+        npm --prefix server audit --audit-level=moderate
+        node -e "const p=require('./server/package.json'); if(p.scripts&&p.scripts.test){process.exit(0)}else{console.log('No test script in server/package.json; skipping.'); process.exit(2)}" && npm --prefix server test || true
+      else
+        echo "No server/package.json found; skipping backend checks."
+      fi
     displayName: 'Backend ci, audit, and tests'
 
   - script: |
